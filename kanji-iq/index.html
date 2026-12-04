@@ -202,7 +202,10 @@
     color: #0f172a;
     font-weight: 900;
     cursor: pointer;
-    transition: transform 0.08s ease, background-color 0.15s ease, opacity 0.2s ease;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    will-change: transform;
+    transition: transform 0.06s ease, background-color 0.12s ease, opacity 0.2s ease;
   }
   .cell:active {
     transform: scale(0.93);
@@ -2770,7 +2773,7 @@
       return {
         badgeWait: `📺 スポンサーPR（あと ${remaining} 秒...）`,
         badgeDone: '✅ 再挑戦準備完了！',
-        subText: '5秒後に同じ問題へそのまま再挑戦できます',
+        subText: '広告終了後に同じ問題へそのまま再挑戦できます',
         btnWait: `あと ${remaining} 秒で再挑戦できます`,
         btnDone: '🔥 同じ問題に再挑戦する'
       };
@@ -2779,7 +2782,7 @@
       return {
         badgeWait: `📺 スポンサーPR（あと ${remaining} 秒...）`,
         badgeDone: '✅ ヒント補充完了！',
-        subText: '5秒後にヒントが3回分増えます',
+        subText: '広告終了後にヒントが3回分増えます',
         btnWait: `あと ${remaining} 秒でヒントが増えます`,
         btnDone: '💡 ヒント＋3回を受け取る'
       };
@@ -3282,7 +3285,7 @@
     if (tEl) tEl.innerHTML = window.__cwIconify('💡 ヒントがありません');
     if (modalReviveBtnEl) {
       modalReviveBtnEl.style.display = 'block';
-      modalReviveBtnEl.innerHTML = window.__cwIconify('▶️ 5秒動画でヒント +3 回復');
+      modalReviveBtnEl.innerHTML = window.__cwIconify('▶️ 広告を見てヒント +3 回復');
     }
     if (actBtn) {
       actBtn.classList.add('cw-sub-btn');
@@ -3317,11 +3320,11 @@
       iqEl.innerHTML = window.__cwIconify(`ステージ ${state.stage}/10 ｜ 推定IQ ${state.iq}${diff}`);
       if (modalReviveBtnEl) {
         modalReviveBtnEl.style.display = 'block';
-        modalReviveBtnEl.innerHTML = window.__cwIconify('▶️ 5秒動画でここから復活');
+        modalReviveBtnEl.innerHTML = window.__cwIconify('▶️ 広告を見てここから復活');
       }
       if (actBtn) {
         actBtn.classList.add('cw-sub-btn');
-        actBtn.innerHTML = window.__cwIconify('ステージ1からやり直す');
+        actBtn.innerHTML = window.__cwIconify('このステージをやり直す');
       }
     } else if (String(badge || '').includes('完全制覇')) {
       // 2A. Stage 10 Level Certification Exam Clear: 3 Elements Only!
@@ -3843,6 +3846,7 @@
     startQuestion();
   }
   /* CW_STARTUP_BOOT_END */
+  window.__CW_APP_VERSION__ = '8.3.0';
 })();
 </script>
 </body>
