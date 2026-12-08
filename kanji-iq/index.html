@@ -2719,12 +2719,12 @@
   let settingsPausedRemaining = null;
   let lastInterstitialAt = performance.now();
   let questionsSinceLastAd = 0;
-  const AD_COOLDOWN_MS = 100 * 1000;
-  const AD_MIN_QUESTIONS = 8;
+  const AD_COOLDOWN_MS = 60 * 1000;
+  const AD_MIN_QUESTIONS = 5;
 
-  function shouldTriggerInterstitial(clearedStage) {
+  function shouldTriggerInterstitial() {
     const elapsed = performance.now() - lastInterstitialAt;
-    if (clearedStage % 3 === 0 && questionsSinceLastAd >= AD_MIN_QUESTIONS && elapsed >= AD_COOLDOWN_MS) {
+    if (questionsSinceLastAd >= AD_MIN_QUESTIONS && elapsed >= AD_COOLDOWN_MS) {
       return true;
     }
     return false;
@@ -3203,8 +3203,16 @@
               });
             } else {
               window.__cwShowSeamlessBanner(clearedStage, state.stage, state.iq, () => {
-                stepInStage = 1;
-                startQuestion();
+                if (pendingInterstitialAfterModal) {
+                  pendingInterstitialAfterModal = false;
+                  showAdModal('interstitial', () => {
+                    stepInStage = 1;
+                    startQuestion();
+                  });
+                } else {
+                  stepInStage = 1;
+                  startQuestion();
+                }
               });
             }
             }, 950);
@@ -3225,7 +3233,7 @@
     saveProgress();
     isQuestionActive = false;
     clearInterval(timerId);
-    pendingInterstitialAfterModal = false;
+    pendingInterstitialAfterModal = shouldTriggerInterstitial();
     playWrongSound();
 
     bannerEl.className = 'reveal';
